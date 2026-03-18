@@ -1,0 +1,48 @@
+
+LinkedList::LinkedList
+  #empty?
+    empty list.
+    one element list
+  #insert
+    first list item
+      updates length by 1
+      list head is a node (FAILED - 1)
+      list tail is a node (PENDING: Temporarily skipped with xit)
+      list tail is the same node (PENDING: Temporarily skipped with xit)
+      firsts child is itself (PENDING: Temporarily skipped with xit)
+      list first value is 4 (PENDING: Temporarily skipped with xit)
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) LinkedList::LinkedList#insert first list item list tail is a node
+     # Temporarily skipped with xit
+     # ./spec/linkedlist_spec.rb:27
+
+  2) LinkedList::LinkedList#insert first list item list tail is the same node
+     # Temporarily skipped with xit
+     # ./spec/linkedlist_spec.rb:30
+
+  3) LinkedList::LinkedList#insert first list item firsts child is itself
+     # Temporarily skipped with xit
+     # ./spec/linkedlist_spec.rb:33
+
+  4) LinkedList::LinkedList#insert first list item list first value is 4
+     # Temporarily skipped with xit
+     # ./spec/linkedlist_spec.rb:36
+
+Failures:
+
+  1) LinkedList::LinkedList#insert first list item list head is a node
+     Failure/Error: expect(ll.first).to be_a(Node)
+
+     NameError:
+       uninitialized constant Node
+     # ./spec/linkedlist_spec.rb:25:in 'block (4 levels) in <top (required)>'
+
+Finished in 0.00963 seconds (files took 0.08172 seconds to load)
+8 examples, 1 failure, 4 pending
+
+Failed examples:
+
+rspec ./spec/linkedlist_spec.rb:24 # LinkedList::LinkedList#insert first list item list head is a node
+
