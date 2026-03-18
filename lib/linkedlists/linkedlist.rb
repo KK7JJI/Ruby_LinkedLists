@@ -24,7 +24,7 @@ module LinkedList
     def first
       return nil if @first.nil?
 
-      @first.value
+      @first
     end
 
     def first=(node)
@@ -33,9 +33,9 @@ module LinkedList
 
     def last
       return nil if empty?
-      return @first.value if @last.nil?
+      return @first if @last.nil?
 
-      @last.value
+      @last
     end
 
     def insert(value: nil, after: nil)
@@ -110,6 +110,15 @@ module LinkedList
     end
 
     def +(other)
+      return nil unless valid_operands?(other: other)
+
+      result = result_linkedlist
+
+      result.last.child = other.first unless result.last.nil?
+      result.last = other.first if result.last.nil?
+      result.last = other.last
+      result.length += other.length
+      result
     end
 
     def empty?
@@ -119,6 +128,22 @@ module LinkedList
     end
 
     private
+
+    def result_linkedlist
+      result = LinkedList.new
+      result.first = @first
+      result.last = @last
+      result.length = length
+      result
+    end
+
+    def valid_operands?(other: nil)
+      msg = "#{other.class} cannot be coerced into LinkedList"
+      raise TypeError, msg unless other.is_a?(LinkedList)
+      raise 'Cannot add an empty list.' if other.empty?
+
+      true
+    end
 
     def list_nodes(node)
       return [] if node.nil?
@@ -143,9 +168,13 @@ module LinkedList
     end
 
     def add_next_node(node)
-      @last.child = node unless @last.nil?
-      @last = node
-      @last.child = nil
+      if @last.nil?
+        @last = node
+        @first.child = @last
+      else
+        @last.child = node
+        @last = node
+      end
     end
 
     def unshift_first_node(node)

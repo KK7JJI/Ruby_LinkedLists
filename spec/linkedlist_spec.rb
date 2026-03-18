@@ -29,8 +29,8 @@ describe LinkedList::LinkedList do
     it 'adds nodes to the tail' do
       [1, 2, 3, 4, 5].each do |i|
         ll.add(value: i)
-        expect(ll.first).to eql(1)
-        expect(ll.last).to eql(i)
+        expect(ll.first.value).to eql(1)
+        expect(ll.last.value).to eql(i)
       end
     end
   end
@@ -46,8 +46,8 @@ describe LinkedList::LinkedList do
     it 'adds nodes to the head' do
       [1, 2, 3, 4, 5].each do |i|
         ll.unshift(value: i)
-        expect(ll.first).to eql(i)
-        expect(ll.last).to eql(1)
+        expect(ll.first.value).to eql(i)
+        expect(ll.last.value).to eql(1)
       end
     end
   end
@@ -167,6 +167,29 @@ describe LinkedList::LinkedList do
       ll.insert(value: 3, after: 2)
       expect(ll.length).to eql(6)
       expect(ll.to_a).to eql((1..6).to_a)
+    end
+  end
+  describe '#+(other)' do
+    let(:list1) { LinkedList::LinkedList.new }
+    let(:list2) { LinkedList::LinkedList.new }
+    it 'add two single item lists' do
+      list1.unshift(value: 0)
+      list2.unshift(value: 1)
+      result = list1 + list2
+      expect(result.to_a).to eql([0, 1])
+    end
+    it 'add two multi item lists' do
+      arr1 = [0, 1, 2, 3]
+      arr2 = [4, 5, 6, 7]
+      arr1.each do |i|
+        list1.add(value: i)
+      end
+      arr2.each do |i|
+        list2.add(value: i)
+      end
+      result = list1 + list2
+      expect(result.to_a).to eql((0..7).to_a)
+      expect(result.length).to eql(8)
     end
   end
 end
